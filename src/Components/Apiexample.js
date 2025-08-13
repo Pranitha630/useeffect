@@ -9,7 +9,7 @@ function Apiexample() {
         axios.get("https://dummyjson.com/users")
         .then( res => {
           
-            setUser(res.users)
+            setUser(res.data.users)
         }
         )
     }
