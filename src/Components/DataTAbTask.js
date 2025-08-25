@@ -30,26 +30,51 @@ function DataTAbTask() {
 
  const  handleSubmit = (e) => {
   e.preventDefault()
-  axios.post("http://208.109.34.247:8012/Category/InsertCategory",data)
-  .then(res => {
-    console.log(res.data);
-    alert("data saved")
-    getUser()
-    setData({
-      category:"",
-      description:""
-    })
-    
-  })
-  .catch(err => {
-    console.log(err);
-    alert("error ocuured")
-    
-  })
-
-
   
+    
+  
+ 
  }
+ function handleDelete(id){
+  let remarks = prompt("remraks")
+
+  axios.post('http://208.109.34.247:8012/Category/RemoveCategory',{
+    categoryId:id,
+    removedRemarks:remarks,
+    createdBy:1
+  })
+  .then(res=>{
+ console.log(res.data);
+ getUser()
+ alert("deleted")
+ 
+
+  })
+ }
+
+   function handleEdit(row) {
+    let updatedName = prompt("Update category name", row.category,row.description);
+    if (!updatedName || updatedName.trim() === "") {
+      alert("Update cancelled or empty name");
+      return;
+    }
+
+    axios.post('http://208.109.34.247:8012/Category/InsertCategory', {
+      categoryId: row.categoryId,
+      category: updatedName,
+      description: updatedName ,
+      createdBy: 1
+    })
+      .then(res => {
+        alert("Category updated successfully");
+        getUser(); // Refresh table
+      })
+      .catch(err => {
+        console.error("Error updating category:", err);
+        alert("Failed to update category");
+      });
+  }
+
  
 
  const columns=[
@@ -67,25 +92,24 @@ function DataTAbTask() {
             name:"description",
             selector: row => row.description
         },
-        {
-            name:"deletedOn",
-            selector: row => row.deletedOn
-        },
-         {
-            name:"removedRemarks",
-            selector: row => row.removedRemarks
-        },
+      
          {
             name:"createdBy",
             selector: row => row.createdBy
+        },{
+          name:'Delete',
+          selector:row=><button onClick={()=>handleDelete(row.categoryId)}>Delete</button>
+        },{
+          name:'Edit',
+          selector:row=><button onClick={()=>handleEdit(row)}>Edit</button>
         }
 
     ]
   return (
     <div>
       <form onSubmit={handleSubmit}>
-        <input type='text'  name='category' value={data.category} onChange={handleChange}></input>
-        <input type='text' name='description' value={data.description} onChange={handleChange}></input>
+        <input type='text'  name='category' placeholder='category' value={data.category} onChange={handleChange}></input>
+        <input type='text' name='description' placeholder='description' value={data.description} onChange={handleChange}></input>
         <button>submit</button>
       </form>
     <DataTable 

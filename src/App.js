@@ -58,16 +58,16 @@ function App() {
      
 
      {/* <Apitask2 /> */}
-      {/* <UseReducerHook />
-     <USeredTask1 /> */}
+      {/* <UseReducerHook /> */}
+     {/* <USeredTask1 />  */}
      {/* <UseRedTask2 />  */}
-     {/* <UseRefHook /> */}
-     {/* <UseRefTask /> */}
+     <UseRefHook />
+     <UseRefTask />
      {/* <Test1108 /> */}
      {/* <DataTableComp /> */}
      {/* <DataTAbTask /> */}
      {/* <MrngTst11 /> */}
-     <CRUDTask />
+     {/* <CRUDTask /> */}
    
     </div>
   );

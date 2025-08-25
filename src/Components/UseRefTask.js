@@ -9,8 +9,8 @@ function UseRefTask() {
     const fourthRef = useRef()
 
      function handleClick(){
-        // myRef.current.focus()
-        fourthRef.current.scrollIntoView({behaviour:"smooth"})
+        myRef.current.focus()
+        // fourthRef.current.scrollIntoView({behaviour:"smooth"})
 
 
      }

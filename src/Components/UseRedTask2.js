@@ -8,6 +8,7 @@ function cartmgmt(pdt,action){
       return {cart:[...pdt.cart,action.payload],totalPrice:pdt.totalPrice+action.payload.price}
       
     
+      
 
       case 'del':
         const itemToRemove = pdt.cart[action.payload];
